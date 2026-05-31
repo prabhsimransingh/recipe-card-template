@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>चिकन चांजेजी - Chicken Changezi Recipe Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page {
+            width: 8.5in;
+            height: 11in;
+            padding: 0.4in;
+            background: white;
+            border: 3px solid #d32f2f;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 0.15in;
+            border-bottom: 3px solid #d32f2f;
+            padding-bottom: 0.1in;
+        }
+
+        .header h1 {
+            color: #b71c1c;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 4px 0;
+        }
+
+        .header p {
+            color: #b71c1c;
+            font-size: 12px;
+            margin: 2px 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 38% 62%;
+            gap: 3px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .ingredients-col {
+            border-right: 2px solid #d32f2f;
+            display: flex;
+            flex-direction: column;
+            padding-right: 0.15in;
+        }
+
+        .ingredient-section {
+            margin-bottom: 0.12in;
+        }
+
+        .ingredient-title {
+            background: #e0e0e0;
+            color: #424242;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 3px 4px;
+            margin-bottom: 3px;
+        }
+
+        .ingredient-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .ingredient-table th,
+        .ingredient-table td {
+            padding: 2px 3px;
+            border: 1px solid #ef9a9a;
+            text-align: left;
+        }
+
+        .ingredient-table th {
+            background: #f5f5f5;
+            color: #424242;
+            font-weight: bold;
+        }
+
+        .ingredient-name {
+            background: #f5f5f5;
+            font-weight: bold;
+            width: 78%;
+        }
+
+        .ingredient-qty {
+            background: #fff3e0;
+            font-weight: bold;
+            color: #e65100;
+            text-align: center;
+            width: 22%;
+        }
+
+        .tips-box {
+            background: #fff3e0;
+            border: 1px solid #ff9800;
+            padding: 4px;
+            margin-top: auto;
+            font-size: 11px;
+            color: #e65100;
+        }
+
+        .tips-title {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .tips-box ul {
+            margin-left: 18px;
+            line-height: 1.3;
+        }
+
+        .tips-box li {
+            margin-bottom: 2px;
+        }
+
+        .method-col {
+            display: flex;
+            flex-direction: column;
+            padding-left: 0.1in;
+        }
+
+        .method-header {
+            font-size: 14px;
+            font-weight: bold;
+            color: #b71c1c;
+            margin-bottom: 0.08in;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .method-step {
+            border-left: 3px solid;
+            border-top: 2px solid;
+            padding: 3px 4px;
+            font-size: 12px;
+            line-height: 1.3;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 0;
+        }
+
+        .step-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #d32f2f;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10px;
+            position: absolute;
+            top: 2px;
+            right: 3px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 2px;
+            padding-top: 12px;
+            font-size: 12px;
+        }
+
+        .step-text {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        /* Step Colors */
+        .step-1 {
+            background: #e8f5e9;
+            border-left-color: #2e7d32;
+            border-top-color: #2e7d32;
+            color: #1b5e20;
+        }
+
+        .step-2 {
+            background: #e3f2fd;
+            border-left-color: #1565c0;
+            border-top-color: #1565c0;
+            color: #0d47a1;
+        }
+
+        .step-3 {
+            background: #fff3e0;
+            border-left-color: #e65100;
+            border-top-color: #e65100;
+            color: #e65100;
+        }
+
+        .step-4 {
+            background: #fce4ec;
+            border-left-color: #c2185b;
+            border-top-color: #c2185b;
+            color: #880e4f;
+        }
+
+        .step-5 {
+            background: #f3e5f5;
+            border-left-color: #6a1b9a;
+            border-top-color: #6a1b9a;
+            color: #4a148c;
+        }
+
+        .step-6 {
+            background: #e0f2f1;
+            border-left-color: #00796b;
+            border-top-color: #00796b;
+            color: #004d40;
+        }
+
+        .step-7 {
+            background: #ede7f6;
+            border-left-color: #3949ab;
+            border-top-color: #3949ab;
+            color: #1a237e;
+        }
+
+        .step-8 {
+            background: #fbe9e7;
+            border-left-color: #bf360c;
+            border-top-color: #bf360c;
+            color: #8b0000;
+        }
+
+        .step-9 {
+            background: #f1f8e9;
+            border-left-color: #558b2f;
+            border-top-color: #558b2f;
+            color: #33691e;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                width: 8.5in;
+                height: 11in;
+                margin: 0;
+                padding: 0.4in;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <div class="header">
+            <h1>चिकन चांजेजी</h1>
+            <p>Traditional North Indian Cuisine | परंपरागत भारतीय व्यंजन</p>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Left Column - Ingredients -->
+            <div class="ingredients-col">
+                <!-- Section 1: Marination -->
+                <div class="ingredient-section">
+                    <div class="ingredient-title">मैरिनेड (Marination)</div>
+                    <table class="ingredient-table">
+                        <tr>
+                            <td class="ingredient-name">दही (ताजा)</td>
+                            <td class="ingredient-qty">1 कप</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">अदरक-लहसुन पेस्ट</td>
+                            <td class="ingredient-qty">2 टीबीएस</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">हरी मिर्च (बारीक)</td>
+                            <td class="ingredient-qty">2-3</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">नमक</td>
+                            <td class="ingredient-qty">½ टीएसपी</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">हल्दी पाउडर</td>
+                            <td class="ingredient-qty">¼ टीएसपी</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Section 2: Paste & Base -->
+                <div class="ingredient-section">
+                    <div class="ingredient-title">पेस्ट (Paste & Base)</div>
+                    <table class="ingredient-table">
+                        <tr>
+                            <td class="ingredient-name">प्याज़ (मध्यम, बारीक)</td>
+                            <td class="ingredient-qty">4-5</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">टमाटर पेस्ट</td>
+                            <td class="ingredient-qty">3 टीबीएस</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">मसाला पाउडर</td>
+                            <td class="ingredient-qty">1 टीएसपी</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">लाल मिर्च पाउडर</td>
+                            <td class="ingredient-qty">½ टीएसपी</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Section 3: Cooking -->
+                <div class="ingredient-section">
+                    <div class="ingredient-title">पकाने के लिए (Cooking)</div>
+                    <table class="ingredient-table">
+                        <tr>
+                            <td class="ingredient-name">तेल या घी</td>
+                            <td class="ingredient-qty">3-4 टीबीएस</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">क्रीम</td>
+                            <td class="ingredient-qty">½ कप</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">नारियल कद्दूकस</td>
+                            <td class="ingredient-qty">2 टीबीएस</td>
+                        </tr>
+                        <tr>
+                            <td class="ingredient-name">अनारदाना पाउडर</td>
+                            <td class="ingredient-qty">½ टीएसपी</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Tips Box -->
+                <div class="tips-box">
+                    <div class="tips-title">✓ रसोई की सलाह (Tips)</div>
+                    <ul>
+                        <li>चिकन को अच्छी तरह मैरिनेट करें (कम से कम 2 घंटे)</li>
+                        <li>मध्यम आंच पर धीमी गति से पकाएं</li>
+                        <li>मसालों को तड़के में अच्छी तरह तलें</li>
+                        <li>अंत में क्रीम डालकर हल्के हाथों से मिलाएं</li>
+                        <li>गर्म परोसें, नान या चावल के साथ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column - Instructions -->
+            <div class="method-col">
+                <div class="method-header">विधि (Method & Instructions)</div>
+
+                <div class="method-grid">
+                    <!-- Step 1 -->
+                    <div class="method-step step-1">
+                        <div class="step-badge">1</div>
+                        <div class="step-title">चिकन तैयार करें</div>
+                        <div class="step-text">चिकन को बराबर टुकड़ों में काटें। दही, अदरक-लहसुन पेस्ट, हरी मिर्च और नमक को मिलाकर अच्छी तरह मैरिनेड बनाएं। चिकन को इस मैरिनेड में डालकर कम से कम 2-3 घंटे के लिए रख दें (रातभर रखना सबसे अच्छा है)।</div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="method-step step-2">
+                        <div class="step-badge">2</div>
+                        <div class="step-title">प्याज़ तलें</div>
+                        <div class="step-text">कढ़ाई में 2 टीबीएस तेल/घी गरम करें। मध्यम आंच पर बारीक कटे हुए प्याज़ को सुनहरा होने तक तलें (लगभग 5-6 मिनट)। प्याज़ को कुरकुरा और सुगंधित होना चाहिए। आधा प्याज़ निकालकर अलग रख दें।</div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="method-step step-3">
+                        <div class="step-badge">3</div>
+                        <div class="step-title">मसाला पेस्ट बनाएं</div>
+                        <div class="step-text">तले हुए प्याज़ में टमाटर पेस्ट, अदरक-लहसुन पेस्ट, मसाला पाउडर और लाल मिर्च पाउडर डालें। अच्छी तरह मिलाकर मध्यम आंच पर 3-4 मिनट तक पकाएं जब तक तेल अलग न दिखने लगे। सुगंध महत्वपूर्ण है।</div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="method-step step-4">
+                        <div class="step-badge">4</div>
+                        <div class="step-title">चिकन डालें</div>
+                        <div class="step-text">मैरिनेड के साथ चिकन को तैयार मसाले में डालें। अच्छी तरह मिलाएं और सभी चिकन को मसाले में कोट करें। मध्यम आंच पर 8-10 मिनट के लिए पकाएं, बीच-बीच में हिलाते रहें। चिकन के रस निकलने लगें।</div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="method-step step-5">
+                        <div class="step-badge">5</div>
+                        <div class="step-title">चिकन पकाएं</div>
+                        <div class="step-text">बर्तन को ढंककर मध्यम-कम आंच पर 10-12 मिनट तक पकाएं। समय-समय पर देखते रहें। चिकन को अंदर से पूरी तरह पका होना चाहिए। एक छड़ी से चेक करें - रस साफ निकलना चाहिए।</div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="method-step step-6">
+                        <div class="step-badge">6</div>
+                        <div class="step-title">क्रीम डालें</div>
+                        <div class="step-text">चिकन के पूरी तरह पकने के बाद, क्रीम को धीरे-धीरे डालें। बहुत हल्के हाथों से मिलाएं ताकि चिकन टूटे नहीं। क्रीम को अच्छी तरह मिल जाने दें। बर्तन को फिर से ढंककर 2-3 मिनट के लिए पकाएं।</div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="method-step step-7">
+                        <div class="step-badge">7</div>
+                        <div class="step-title">नारियल डालें</div>
+                        <div class="step-text">नारियल कद्दूकस को हल्के से भूनकर (सूखे कढ़ाई में) भूनी हुई नारियल डालें। अनारदाना पाउडर भी डालें। यह तीखापन और मीठास दोनों लाता है। अच्छी तरह मिलाएं।</div>
+                    </div>
+
+                    <!-- Step 8 -->
+                    <div class="method-step step-8">
+                        <div class="step-badge">8</div>
+                        <div class="step-title">निखार जोड़ें</div>
+                        <div class="step-text">निकाला हुआ प्याज़ ऊपर से डालें। हल्के-हल्के मिलाएं। स्वाद के अनुसार नमक जोड़ें। 1-2 मिनट के लिए पकाएं। करी को थोड़ी गाढ़ी होनी चाहिए, तरल नहीं।</div>
+                    </div>
+
+                    <!-- Step 9 -->
+                    <div class="method-step step-9">
+                        <div class="step-badge">9</div>
+                        <div class="step-title">सजाकर परोसें</div>
+                        <div class="step-text">डिश को बंद करके 1-2 मिनट के लिए ठहरने दें। ताजी हरी मिर्च और अदरक के टुकड़े से सजाएं। गर्म नान, रुटी या सादे चावल के साथ परोसें। स्वादिष्ट परोसें!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
